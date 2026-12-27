@@ -1,0 +1,43 @@
+* RTWO 8-port S-parameter subcircuit testbench
+.include /foss/designs/RTWO/rtwo_s8p.sp
+
+* Uses Gear integration (which damps stiff algebraic loops in S-parameter subcircuits) 
+.options method=gear maxord=2 reltol=1e-3 abstol=1e-10
+
+* Pin order: Bot(p1,p2) Right(p3,p4) Top(p5,p6) Left(p7,p8)
+Xrtwo p1 p2 p3 p4 p5 p6 p7 p8 rtwo_s8p
+
+* High-impedance DC return paths to prevent floating-node warnings
+R1 p1 0 1G
+R2 p2 0 1G
+R3 p3 0 1G
+R4 p4 0 1G
+R5 p5 0 1G
+R6 p6 0 1G
+R7 p7 0 1G
+R8 p8 0 1G
+
+* AC stimulus: 1 A differential at Bottom tap -> Z_diff = V(p1) - V(p2)
+I_ac p1 p2 dc 0 ac 1
+
+* Transient stimulus: short 1 mA differential pulse (bandwidth > 50 GHz)
+I_tr p1 p2 pulse(0 1m 50p 5p 5p 10p 10n)
+
+.control
+set wr_singlescale
+set wr_vecnames
+
+* 1. AC sweep matching the 1-50 GHz EM band
+ac lin 491 1G 50G
+let vdiff_ac = v(p1) - v(p2)
+wrdata rtwo_ac.txt real(vdiff_ac) imag(vdiff_ac)
+
+* 2. Transient ring-down (0.5 ps step gives ~45 pts/cycle at 44 GHz)
+tran 0.5p 1n
+let vdiff_tr = v(p1) - v(p2)
+wrdata rtwo_tran.txt vdiff_tr
+
+quit
+.endc
+.end
+
