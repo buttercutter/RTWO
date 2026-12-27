@@ -42,7 +42,7 @@ from pathlib import Path
 
 vf = VectorFitting(rtwo)  # Original 1–50 GHz network
 vf.vector_fit(
-    n_poles_real=2,
+    n_poles_real=1,
     n_poles_cmplx=10,
     fit_constant=False,
     fit_proportional=False,
