@@ -1,0 +1,90 @@
+{
+    "application": "setupEM",
+    "data_format": "1.0",
+    "saved_values": {
+        "GdsFile": "/foss/designs/RTWO/block_top_corner.gds",
+        "SubstrateFile": "/usr/local/lib/python3.12/dist-packages/setupEM/data/SG13G2_FEM_300um.xml",
+        "preprocess_gds": true,
+        "cellname": "",
+        "variable_overrides": {},
+        "merge_polygon_size": 0.5,
+        "purpose": [
+            0
+        ],
+        "fstart": 0.0,
+        "fstop": 50.0,
+        "refined_cellsize": 8.0,
+        "order": 2,
+        "cells_per_wavelength": 10.0,
+        "meshsize_max": 100.0,
+        "adaptive_mesh_iterations": 0,
+        "iterative": false,
+        "boundary": [
+            "ABC",
+            "ABC",
+            "ABC",
+            "ABC",
+            "ABC",
+            "ABC"
+        ],
+        "margin": 200.0,
+        "air_around": 200.0,
+        "model_basename": "block_top_corner",
+        "sim_path": "/foss/designs/RTWO",
+        "fill_factor_correction": true,
+        "refined_cellsize_override": [],
+        "conductor_model": "surface",
+        "amr_tol": 0.01,
+        "amr_max_dof": 2000000,
+        "adaptive_mesh_conformal": false,
+        "complex_coarse_solve": true,
+        "solver_maxits": 400,
+        "solver_tol": 1e-06,
+        "preview_only": false,
+        "no_preview": true
+    },
+    "written_with": "block_top_corner.py",
+    "ports": [
+        {
+            "portnumber": 5,
+            "source_layernum": 205,
+            "target_layername": null,
+            "from_layername": "TopMetal2",
+            "to_layername": "Metal2",
+            "direction": "Z",
+            "port_Z0": 50.0,
+            "voltage": 1.0
+        },
+        {
+            "portnumber": 6,
+            "source_layernum": 206,
+            "target_layername": null,
+            "from_layername": "TopMetal2",
+            "to_layername": "Metal2",
+            "direction": "Z",
+            "port_Z0": 50.0,
+            "voltage": 1.0
+        },
+        {
+            "portnumber": 7,
+            "source_layernum": 207,
+            "target_layername": null,
+            "from_layername": "TopMetal2",
+            "to_layername": "Metal2",
+            "direction": "Z",
+            "port_Z0": 50.0,
+            "voltage": 1.0
+        },
+        {
+            "portnumber": 8,
+            "source_layernum": 208,
+            "target_layername": null,
+            "from_layername": "TopMetal2",
+            "to_layername": "Metal2",
+            "direction": "Z",
+            "port_Z0": 50.0,
+            "voltage": 1.0
+        }
+    ],
+    "elmer_mode": false
+}
