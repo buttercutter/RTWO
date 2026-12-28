@@ -29,12 +29,14 @@ set wr_vecnames
 
 * 1. AC sweep matching the 1-50 GHz EM band
 ac lin 491 1G 50G
-let vdiff_ac = v(p1) - v(p2)
+* In SPICE, "I_ac p1 p2 dc 0 ac 1" drives current from p1 to p2 (out of p1 and into p2), 
+* so v(p1) - v(p2) measures -Z_diff.
+let vdiff_ac = v(p2) - v(p1)
 wrdata rtwo_ac.txt real(vdiff_ac) imag(vdiff_ac)
 
 * 2. Transient ring-down (0.5 ps step gives ~45 pts/cycle at 44 GHz)
 tran 0.5p 1n
-let vdiff_tr = v(p1) - v(p2)
+let vdiff_tr = v(p2) - v(p1)
 wrdata rtwo_tran.txt vdiff_tr
 
 quit
